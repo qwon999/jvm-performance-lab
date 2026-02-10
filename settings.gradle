@@ -1,0 +1,6 @@
+rootProject.name = 'jvm-performance-lab'
+
+include '01-jvm-internals'
+include '02-concurrency'
+include '03-spring-internals'
+include '04-integration-project'

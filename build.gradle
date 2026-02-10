@@ -1,0 +1,50 @@
+plugins {
+    id 'me.champeau.jmh' version '0.7.3' apply false
+}
+
+allprojects {
+    group = 'com.jvmlab'
+    version = '1.0.0-SNAPSHOT'
+}
+
+subprojects {
+    apply plugin: 'java'
+    apply plugin: 'me.champeau.jmh'
+
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(21)
+        }
+    }
+
+    repositories {
+        mavenCentral()
+    }
+
+    dependencies {
+        // JMH
+        jmh 'org.openjdk.jmh:jmh-core:1.37'
+        jmhAnnotationProcessor 'org.openjdk.jmh:jmh-generator-annprocess:1.37'
+
+        // Test
+        testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+        testImplementation 'org.assertj:assertj-core:3.27.2'
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    }
+
+    test {
+        useJUnitPlatform()
+        jvmArgs(
+            '--add-opens=java.base/java.lang=ALL-UNNAMED',
+            '--add-opens=java.base/java.util=ALL-UNNAMED'
+        )
+    }
+
+    jmh {
+        warmupIterations = 3
+        iterations = 5
+        fork = 1
+        resultFormat = 'JSON'
+        resultsFile = project.file("${rootDir}/docs/benchmark-results/${project.name}-results.json")
+    }
+}

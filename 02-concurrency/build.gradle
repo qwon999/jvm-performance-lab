@@ -1,0 +1,15 @@
+// Module: 02-concurrency
+// Topics: thread basics, concurrent collections, thread pool, CompletableFuture, virtual threads
+dependencies {
+    // No additional dependencies — java.util.concurrent is sufficient
+}
+
+test {
+    // Virtual threads need no special flags in JDK 21
+    jvmArgs(
+        '--add-opens=java.base/java.lang=ALL-UNNAMED',
+        '--add-opens=java.base/java.util.concurrent=ALL-UNNAMED'
+    )
+    // Allow parallel test execution for concurrency tests
+    maxParallelForks = Runtime.runtime.availableProcessors()
+}

@@ -1,0 +1,15 @@
+// Module: 01-jvm-internals
+// Topics: class loading, memory model, GC tuning, JIT compilation
+dependencies {
+    // No additional dependencies — pure JDK experiments
+}
+
+// Enable JVM internal access for reflection experiments
+test {
+    jvmArgs(
+        '--add-opens=java.base/java.lang=ALL-UNNAMED',
+        '--add-opens=java.base/java.lang.reflect=ALL-UNNAMED',
+        '--add-opens=java.base/sun.misc=ALL-UNNAMED',
+        '-verbose:class' // enable to observe class loading (disable for normal runs)
+    )
+}
